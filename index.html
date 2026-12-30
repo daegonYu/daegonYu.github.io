@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daegon Yu</title>
+<meta name="description" content="Daegon Yu, AI Engineer working on retrieval models: embeddings, rerankers and their evaluation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--ink:#17202b;--soft:#566273;--line:#dfe4ea;--accent:#0a6a75;--tint:#eef6f7}
+@media (prefers-color-scheme:dark){:root{--bg:#11161c;--ink:#e6eaef;--soft:#9ba7b5;--line:#2a333d;--accent:#6cc5cf;--tint:#18242b}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 Inter,system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR",sans-serif}
+main{max-width:980px;margin:0 auto;padding:64px 24px 72px}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+header{display:grid;grid-template-columns:1fr 190px;gap:48px;align-items:center;padding-bottom:48px}
+header img{width:190px;height:190px;object-fit:cover;object-position:28% 50%;border-radius:12px}
+h1{font-size:44px;line-height:1.1;letter-spacing:-.025em;margin:0 0 6px;font-weight:700}
+.role{color:var(--soft);margin:0 0 18px;font-size:17px}
+header p{max-width:62ch}
+nav{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:18px;font-weight:500}
+section{display:grid;grid-template-columns:170px minmax(0,1fr);gap:32px;border-top:1px solid var(--line);padding:36px 0}
+h2{font-size:17px;margin:0;font-weight:600;line-height:1.5}
+h3{font-size:17px;line-height:1.45;margin:0;font-weight:600}
+.item+.item{margin-top:28px}
+.item p{margin:4px 0 0;max-width:68ch}
+.meta{color:var(--soft);font-size:15px}
+.venue{color:var(--accent);font-weight:600}
+dl{display:grid;grid-template-columns:88px 1fr;gap:10px 16px;margin:0}
+dt{color:var(--soft);font-variant-numeric:tabular-nums}
+dd{margin:0}
+ul{margin:8px 0 0;padding-left:19px}
+li{margin:5px 0;max-width:68ch}
+code{font:.88em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--tint);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.tw{margin-top:16px}
+table.ba{width:auto;margin:14px 0 12px}
+table.ba th,table.ba td{display:table-cell;width:auto;padding:6px 32px 6px 0;border-bottom:1px solid var(--line)}
+table.ba td+td{font-variant-numeric:tabular-nums}
+table.ba td:last-child{font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.45}
+th{text-align:left;font-weight:500;color:var(--soft);font-size:14px;padding:0 14px 8px 0;border-bottom:1px solid var(--line)}
+td{vertical-align:top;padding:12px 14px 12px 0;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{width:46%}
+td a{overflow-wrap:anywhere}
+td small{display:block;color:var(--soft);font-size:13.5px;margin-top:2px}
+footer{border-top:1px solid var(--line);padding-top:20px;color:var(--soft);font-size:14px}
+@media (max-width:720px){
+ main{padding:32px 20px 48px}
+ header{grid-template-columns:1fr;gap:20px;padding-bottom:32px}
+ header img{width:112px;height:112px;order:-1}
+ h1{font-size:36px}
+ section{grid-template-columns:1fr;gap:14px;padding:28px 0}
+ h2{font-size:21px;font-weight:700}
+ thead{display:none}
+ table,tbody,tr,td{display:block}
+ th:first-child,td:first-child{width:auto}
+ tr{border-bottom:1px solid var(--line);padding:14px 0}
+ td{border:0;padding:3px 0}
+ table.ba{display:table;width:100%}table.ba thead{display:table-header-group}table.ba tbody{display:table-row-group}table.ba tr{display:table-row}
+ table.ba th,table.ba td{padding-right:12px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div>
+  <h1>Daegon Yu</h1>
+  <p class="role">AI Engineer at Sionic AI, Seoul</p>
+  <p><strong>I work on making retrieval models useful in real products, not only on leaderboards.</strong></p>
+  <p>That goal led me to study position bias (<a href="https://arxiv.org/abs/2605.26578">EMNLP 2026</a>). In many widely used benchmarks the answer sits near the start of the document, but in a product, users ask about any part of a chunk. Reducing the bias can lower scores on public leaderboards, because those benchmarks reward models that favor the beginning. I still apply mitigation when I train models, because search is only useful if it finds the answer wherever it sits.</p>
+  <p>My papers have been accepted at <strong>EMNLP</strong> and <strong>EACL</strong>, and my six open Korean retrieval models have passed <strong>8 million downloads</strong> on Hugging Face. I also improve the tools other retrieval researchers use: training losses in <a href="https://github.com/huggingface/sentence-transformers">sentence-transformers</a>, the Korean benchmark in <a href="https://github.com/embeddings-benchmark/mteb">MTEB</a>, and a public Korean reranker benchmark with <a href="https://github.com/instructkr">Instruct.KR</a>. Work that proves useful both as research and in a product is what I find most rewarding.</p>
+  <nav aria-label="Profiles">
+   <a href="https://github.com/daegonYu">GitHub</a>
+   <a href="https://huggingface.co/dragonkue">Hugging Face</a>
+   <a href="https://scholar.google.com/citations?user=PS_CX0AAAAAJ">Google Scholar</a>
+   <a href="https://www.linkedin.com/in/대곤-유-43b897323">LinkedIn</a>
+  </nav>
+ </div>
+ <img src="https://cdn-uploads.huggingface.co/production/uploads/642b0c2fecec03b4464a1d9b/9uN5ypGY-GRGgakLs_s1o.png" alt="Illustration of a small blue dragon in a hanbok working at a computer">
+</header>
+
+<section>
+ <h2>Timeline</h2>
+ <dl>
+  <dt>Aug 2026</dt><dd>Position bias paper accepted to <strong>EMNLP 2026 (Main)</strong></dd>
+  <dt>Aug 2026</dt><dd>NOLLI on arXiv, to appear at <strong>EACL</strong></dd>
+  <dt>Jul 2026</dt><dd>Released <strong>comsat-embed</strong> for Korean and Japanese at Sionic AI, first at release</dd>
+  <dt>Jan 2026</dt><dd>Released <a href="https://huggingface.co/dragonkue/colbert-ko-0.1b">colbert-ko-0.1b</a>, a Korean late-interaction model</dd>
+  <dt>Jun 2025</dt><dd>Released <a href="https://huggingface.co/dragonkue/multilingual-e5-small-ko-v2">multilingual-e5-small-ko-v2</a></dd>
+  <dt>May 2025</dt><dd>Released <a href="https://huggingface.co/dragonkue/multilingual-e5-small-ko">multilingual-e5-small-ko</a>, a lightweight 0.1B embedding model</dd>
+  <dt>Mar 2025</dt><dd>Released <a href="https://huggingface.co/dragonkue/snowflake-arctic-embed-l-v2.0-ko">snowflake-arctic-embed-l-v2.0-ko</a>, now at 2.6M downloads</dd>
+  <dt>Oct 2024</dt><dd>Released <a href="https://huggingface.co/dragonkue/bge-reranker-v2-m3-ko">bge-reranker-v2-m3-ko</a>, now at 1.2M downloads</dd>
+  <dt>Sep 2024</dt><dd>Released <a href="https://huggingface.co/dragonkue/BGE-m3-ko">BGE-m3-ko</a>, my first Korean embedding model, now at 4.0M downloads</dd>
+ </dl>
+</section>
+
+<section>
+ <h2>Publications</h2>
+ <div>
+  <div class="item">
+   <h3><a href="https://arxiv.org/abs/2605.26578">Is Position Bias in Dense Retrievers Built In—or Learned from Data?</a></h3>
+   <p class="meta"><strong>Daegon Yu</strong>*, SeungYoon Han*, Woomyoung Park (*equal contribution)</p>
+   <p class="meta"><span class="venue">EMNLP 2026 Main</span></p>
+   <p><strong>Position bias is mostly learned from training data.</strong> Across eight architectures, retrievers favored the position where evidence sat during training. Balancing those positions cut positional sensitivity by 57–87%.</p>
+  </div>
+  <div class="item">
+   <h3><a href="https://arxiv.org/abs/2608.04397">NOLLI: A Difficulty-Calibrated Puzzle Benchmark for Diagnosing the English-Korean Performance Gap</a></h3>
+   <p class="meta">Dasol Choi, Joonyong Park, <strong>Daegon Yu</strong>, Soo Yong Kim, Youngsook Song, Seunghyeok Hong</p>
+   <p class="meta"><span class="venue">EACL</span> · <a href="https://github.com/HAE-RAE/NOLLI">Code</a> · <a href="https://huggingface.co/datasets/HAERAE-HUB/NOLLI">Data</a></p>
+   <p><strong>Prompting in Korean costs little; working below the syllable is where models fail.</strong> Matched English and Korean puzzles score about the same, but Korean cipher tasks fall behind by up to 68.7 points. I built the generators and scorers for 8 of the 15 puzzle types and worked on difficulty calibration.</p>
+  </div>
+ </div>
+</section>
+
+<section>
+ <h2>Open source</h2>
+ <div>
+  <div class="item">
+   <h3><a href="https://github.com/huggingface/sentence-transformers">sentence-transformers</a></h3>
+   <p><strong>Made contrastive training robust to false negatives while using more hard negatives.</strong></p>
+   <ul>
+    <li><strong>Any number of hard negatives per query</strong> in <code>CachedGISTEmbedLoss</code>, which was limited to one. <a href="https://github.com/huggingface/sentence-transformers/pull/2946">PR #2946</a></li>
+    <li><strong>False negatives masked inside every batch</strong>, by bringing NV-Retriever's margin from hard negative mining into the GIST loss. <a href="https://github.com/huggingface/sentence-transformers/pull/3299">PR #3299</a></li>
+    <li><strong>Hard negative mining retuned without re-encoding the corpus</strong>, a step that took me over 8 hours per run. <a href="https://github.com/huggingface/sentence-transformers/pull/3338">PR #3338</a></li>
+   </ul>
+  </div>
+  <div class="item">
+   <h3><a href="https://github.com/instructkr/reranker-simple-benchmark">reranker-simple-benchmark</a></h3>
+   <p><strong>A public benchmark for Korean rerankers, built with the <a href="https://github.com/instructkr">Instruct.KR</a> community.</strong> Rerankers decide which documents reach the LLM in RAG, but there was no public benchmark for comparing them in Korean. We built one so that anyone can compare Korean rerankers under the same conditions and choose the right one.</p>
+   <p>It covers 9 Korean retrieval datasets with 12,054 queries, including finance, law, public health and long documents, and reports NDCG@10 and throughput for 18 models.</p>
+  </div>
+  <div class="item">
+   <h3><a href="https://github.com/embeddings-benchmark/mteb">MTEB</a></h3>
+   <p><strong>Expanded the Korean benchmark from 6 to 20 tasks, so that each ability is measured on enough data.</strong> The first version had two datasets each for retrieval and STS, and none for clustering or NLI, which was too few to judge a Korean embedding model. <a href="https://github.com/embeddings-benchmark/mteb/pull/4870">PR #4870</a></p>
+   <table class="ba"><thead><tr><th>Task type</th><th>Before</th><th>After</th></tr></thead><tbody>
+    <tr><td>Retrieval</td><td>2</td><td>9</td></tr>
+    <tr><td>STS</td><td>2</td><td>3</td></tr>
+    <tr><td>Pair classification (NLI, paraphrase)</td><td>0</td><td>3</td></tr>
+    <tr><td>Clustering</td><td>0</td><td>3</td></tr>
+    <tr><td>Classification</td><td>1</td><td>1</td></tr>
+    <tr><td>Reranking</td><td>1</td><td>1</td></tr>
+   </tbody></table>
+   <ul>
+    <li>Built one of the new retrieval tasks, SQuADKorV1Retrieval, with 5,777 queries over 960 Korean Wikipedia passages. <a href="https://github.com/embeddings-benchmark/mteb/pull/3779">PR #3779</a></li>
+    <li>Registered 9 Korean community models that had results but did not appear on the leaderboard. <a href="https://github.com/embeddings-benchmark/mteb/pull/4921">PR #4921</a></li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section>
+ <h2>Models</h2>
+ <div>
+  <div class="item">
+   <h3>comsat-embed (Sionic AI)</h3>
+   <p><strong>First on Korean and Japanese retrieval benchmarks at release in July 2026.</strong> I develop these embedding models at Sionic AI, trained on more than 1M Korean and 1.5M Japanese query-document pairs. They are also available as an API through OpenGateway. <a href="https://blog.sionic.ai/blog/comsat-embed.html">Tech blog</a></p>
+   <div class="tw"><table>
+<thead><tr><th>Model</th><th>Rank at upload</th></tr></thead>
+<tbody>
+<tr><td><a href="https://huggingface.co/sionic-ai/comsat-embed-ko-8b-preview">comsat-embed-ko-8b-preview</a><small>Korean, 8B</small></td><td><strong>1st on MTEB Korean retrieval</strong>, average of 9 tasks<small>As of Jul 5, 2026</small></td></tr>
+<tr><td><a href="https://huggingface.co/sionic-ai/comsat-embed-ja-8b-preview">comsat-embed-ja-8b-preview</a><small>Japanese, 8B</small></td><td><strong>1st on JMTEB v2 retrieval</strong>, average of 11 tasks<small>As of Jul 5, 2026</small></td></tr>
+<tr><td><a href="https://huggingface.co/sionic-ai/comsat-embed-ja-0.3b-preview">comsat-embed-ja-0.3b-preview</a><small>Japanese, 0.3B</small></td><td><strong>1st on JMTEB v2 retrieval among models up to 4B parameters</strong><small>As of Jul 5, 2026</small></td></tr>
+</tbody></table></div>
+  </div>
+  <div class="item">
+   <h3>Korean models for every stage of retrieval</h3>
+   <p><strong>More than 8 million downloads</strong> across six open models.</p>
+   <div class="tw"><table>
+<thead><tr><th>Model</th><th>Rank at upload</th></tr></thead>
+<tbody>
+<tr><td><a href="https://huggingface.co/dragonkue/BGE-m3-ko">BGE-m3-ko</a><small>Dense, 0.6B, 4.0M downloads</small></td><td><strong>1st on the AutoRAG Korean benchmark</strong> among embedding models<small>As of Sep 17, 2024</small></td></tr>
+<tr><td><a href="https://huggingface.co/dragonkue/snowflake-arctic-embed-l-v2.0-ko">snowflake-arctic-embed-l-v2.0-ko</a><small>Dense, 0.6B, 2.6M downloads</small></td><td><strong>1st on MTEB Korean retrieval</strong>, average of 7 tasks<small>As of Mar 7, 2025</small></td></tr>
+<tr><td><a href="https://huggingface.co/dragonkue/multilingual-e5-small-ko-v2">multilingual-e5-small-ko-v2</a><small>Dense, 0.1B</small></td><td><strong>1st on MTEB Korean retrieval among models up to 278M parameters</strong><small>As of Jun 10, 2025</small></td></tr>
+<tr><td><a href="https://huggingface.co/dragonkue/multilingual-e5-small-ko">multilingual-e5-small-ko</a><small>Dense, 0.1B</small></td><td><strong>1st on MTEB Korean retrieval among models up to 118M parameters</strong><small>As of May 11, 2025</small></td></tr>
+<tr><td><a href="https://huggingface.co/dragonkue/bge-reranker-v2-m3-ko">bge-reranker-v2-m3-ko</a><small>Reranker, 0.6B, 1.2M downloads</small></td><td><strong>1st on the AutoRAG Korean benchmark</strong> among rerankers<small>As of Oct 16, 2024</small></td></tr>
+<tr><td><a href="https://huggingface.co/dragonkue/colbert-ko-0.1b">colbert-ko-0.1b</a><small>Late interaction, 0.1B</small></td><td><strong>1st on the AutoRAG Korean benchmark</strong> among late-interaction models<small>As of Jan 25, 2026</small></td></tr>
+</tbody></table></div>
+   <p class="meta">Ranks are as of each model's upload date, among the models compared in its model card.</p>
+  </div>
+ </div>
+</section>
+
+<section>
+ <h2>Writing and talks</h2>
+ <div>
+  <div class="item">
+   <h3>Sionic AI tech blog</h3>
+   <ul>
+    <li><a href="https://blog.sionic.ai/blog/qwen3-embedding-fp16-nan.html">Why Qwen3-Embedding-8B outputs NaN on "import": anatomy of an FP16 overflow</a>, August 2026 (in Korean)</li>
+    <li><a href="https://blog.sionic.ai/blog/comsat-embed.html">Releasing comsat-embed, first on Korean and Japanese retrieval benchmarks</a>, July 2026 (in Korean)</li>
+   </ul>
+  </div>
+  <div class="item">
+   <h3>Hugging Face blog</h3>
+   <ul>
+    <li><a href="https://huggingface.co/blog/sionic-ai/eval-sionic-nano-beir">Nano-BEIR: A Multilingual Information Retrieval Benchmark with Quality-Enhanced Queries</a>, December 2025. Covers 5 languages and 13 tasks, with Thai and Vietnamese newly added.</li>
+    <li><a href="https://huggingface.co/blog/dragonkue/mitigating-false-negatives-in-retriever-training">Mitigating False Negatives in Multiple Negatives Ranking Loss for Retriever Training</a>, 2025</li>
+   </ul>
+  </div>
+  <div class="item">
+   <h3>Talks</h3>
+   <ul>
+    <li><a href="https://www.youtube.com/watch?v=NTkSGb3I69g">What are retrieval models, and how do you train them?</a>, 1st PyAI Symposium, November 2025 (YouTube, in Korean)</li>
+    <li>Building Korean embedding models, Instruct.KR Meetup, January 2025</li>
+   </ul>
+  </div>
+ </div>
+</section>
+</main>
+</body>
+</html>
