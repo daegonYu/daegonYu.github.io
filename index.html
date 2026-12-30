@@ -137,14 +137,6 @@ footer{border-top:1px solid var(--line);padding-top:20px;color:var(--soft);font-
   <div class="item">
    <h3><a href="https://github.com/embeddings-benchmark/mteb">MTEB</a></h3>
    <p><strong>Expanded the Korean benchmark from 6 to 20 tasks, so that each ability is measured on enough data.</strong> The first version had two datasets each for retrieval and STS, and none for clustering or NLI, which was too few to judge a Korean embedding model. <a href="https://github.com/embeddings-benchmark/mteb/pull/4870">PR #4870</a></p>
-   <table class="ba"><thead><tr><th>Task type</th><th>Before</th><th>After</th></tr></thead><tbody>
-    <tr><td>Retrieval</td><td>2</td><td>9</td></tr>
-    <tr><td>STS</td><td>2</td><td>3</td></tr>
-    <tr><td>Pair classification (NLI, paraphrase)</td><td>0</td><td>3</td></tr>
-    <tr><td>Clustering</td><td>0</td><td>3</td></tr>
-    <tr><td>Classification</td><td>1</td><td>1</td></tr>
-    <tr><td>Reranking</td><td>1</td><td>1</td></tr>
-   </tbody></table>
    <ul>
     <li>Built one of the new retrieval tasks, SQuADKorV1Retrieval, with 5,777 queries over 960 Korean Wikipedia passages. <a href="https://github.com/embeddings-benchmark/mteb/pull/3779">PR #3779</a></li>
     <li>Registered 9 Korean community models that had results but did not appear on the leaderboard. <a href="https://github.com/embeddings-benchmark/mteb/pull/4921">PR #4921</a></li>
